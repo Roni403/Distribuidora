@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Distribuidora de Bebidas{% endblock %}</title>
+</head>
+<body>
+
+    <header style="background: #222; color: #fff; padding: 15px;">
+        <h2>Distribuidora de Bebidas 🍺</h2>
+        <nav>
+            <a href="/" style="color: #fff; margin-right: 10px;">Home</a>
+            <a href="#" style="color: #fff; margin-right: 10px;">Produtos</a>
+            <a href="#" style="color: #fff; margin-right: 10px;">Contato</a>
+        </nav>
+    </header>
+
+    <main style="padding: 20px;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer style="background: #222; color: #fff; padding: 15px; text-align: center;">
+        © 2025 Distribuidora — Todos os direitos reservados
+    </footer>
+
+</body>
+</html>

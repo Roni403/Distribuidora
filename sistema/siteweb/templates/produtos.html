@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Produtos — Distribuidora{% endblock %}
+
+{% block content %}
+
+<!-- Botão Voltar -->
+<div class="mb-3">
+    <button class="btn btn-secondary" onclick="window.history.back()">
+        ⬅️ Voltar
+    </button>
+</div>
+
+<h2 class="text-center mb-4" style="font-weight: bold; color: #027a30;">
+    Todos os Produtos 🍻
+</h2>
+
+<div class="row text-center">
+    {% for produto in produtos %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.nome }}" style="height:200px; object-fit:cover;">
+            
+            <div class="card-body">
+                <h5 class="card-title">{{ produto.nome }}</h5>
+                <p class="card-text">{{ produto.descricao }}</p>
+                <p class="card-text"><strong>R$ {{ produto.preco }}</strong></p>
+                
+                <!-- Botão Adicionar ao Carrinho -->
+                <a 
+                    href="{% url 'adicionar_ao_carrinho' produto.id %}" 
+                    class="btn btn-success mt-2"
+                >
+                    🛒 Adicionar ao Carrinho
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">Nenhum produto encontrado no momento.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
