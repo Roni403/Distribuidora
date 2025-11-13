@@ -5,6 +5,9 @@
 
 {% block content %}
 
+<!-- Meta CSRF para AJAX -->
+<meta name="csrf-token" content="{{ csrf_token }}">
+
 <!-- Botão Voltar -->
 <div class="mb-3">
     <button class="btn btn-secondary" onclick="window.history.back()">
@@ -28,12 +31,9 @@
                 <p class="card-text"><strong>R$ {{ produto.preco }}</strong></p>
                 
                 <!-- Botão Adicionar ao Carrinho -->
-                <a 
-                    href="{% url 'adicionar_ao_carrinho' produto.id %}" 
-                    class="btn btn-success mt-2"
-                >
+                <button class="btn btn-success mt-2 adicionar-btn" data-id="{{ produto.id }}">
                     🛒 Adicionar ao Carrinho
-                </a>
+                </button>
             </div>
         </div>
     </div>
@@ -41,5 +41,41 @@
     <p class="text-center text-muted">Nenhum produto encontrado no momento.</p>
     {% endfor %}
 </div>
+
+<!-- Script para adicionar ao carrinho via AJAX -->
+<script>
+// Pega CSRF do meta tag
+const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+document.addEventListener('DOMContentLoaded', function() {
+    const botoes = document.querySelectorAll('.adicionar-btn');
+
+    botoes.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const produtoId = this.dataset.id;
+
+            fetch(`/adicionar/${produtoId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Produto adicionado ao carrinho!');
+                } else {
+                    alert('Erro ao adicionar produto.');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao adicionar produto.');
+            });
+        });
+    });
+});
+</script>
 
 {% endblock %}

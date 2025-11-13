@@ -2,6 +2,8 @@
 {% block title %}Carrinho — Distribuidora{% endblock %}
 
 {% block content %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+
 <h2 class="text-center mb-4" style="font-weight: bold; color: #027a30;">
     🛒 Meu Carrinho
 </h2>
@@ -25,9 +27,9 @@
             <td>{{ item.quantidade }}</td>
             <td>R$ {{ item.subtotal }}</td>
             <td>
-                <a href="{% url 'remover_do_carrinho' item.id %}" class="btn btn-danger btn-sm">
+                <button class="btn btn-danger btn-sm remover-btn" data-id="{{ item.id }}">
                     ❌ Remover
-                </a>
+                </button>
             </td>
         </tr>
         {% endfor %}
@@ -39,6 +41,14 @@
         </tr>
     </tfoot>
 </table>
+
+<!-- Botão de pagamento -->
+<div class="text-center mt-4">
+    <a href="{% url 'pagamento' %}" class="btn btn-success btn-lg" style="font-weight: bold;">
+        💸 Pagar com Pix
+    </a>
+</div>
+
 {% else %}
 <p class="text-center text-muted">Seu carrinho está vazio.</p>
 {% endif %}
@@ -49,4 +59,40 @@
         ⬅️ Voltar
     </button>
 </div>
+
+<script>
+const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+document.addEventListener('DOMContentLoaded', function() {
+    const botoesRemover = document.querySelectorAll('.remover-btn');
+
+    botoesRemover.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const itemId = this.dataset.id;
+
+            fetch(`/remover/${itemId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Item removido do carrinho!');
+                    location.reload();
+                } else {
+                    alert('Erro ao remover item.');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao remover item.');
+            });
+        });
+    });
+});
+</script>
+
 {% endblock %}

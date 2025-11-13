@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pagamento — Distribuidora{% endblock %}
+
+{% block content %}
+
+<div class="container text-center py-5">
+    <h2 class="mb-4" style="color: #3e733cff; font-weight: bold;">
+        💰 Pagamento via PIX
+    </h2>
+
+    <!-- Exibe o valor total -->
+    <div class="alert alert-success fs-4">
+        Sua compra está dando: <strong>R$ {{ total|floatformat:2 }}</strong>
+    </div>
+
+    <p class="mb-4 text-muted">
+        Escaneie o QR Code abaixo para realizar o pagamento. <br>
+        Após o pagamento, apresente o comprovante ao retirar seu pedido 🍻
+    </p>
+
+    <!-- QR Code -->
+    <div class="d-flex justify-content-center">
+        <img src="{% static 'img/qrcode_pix.png' %}" alt="QR Code PIX" 
+             style="width: 250px; height: 250px; border: 4px solid #fbfbfbff; border-radius: 10px; padding: 5px; background: white;">
+    </div>
+
+    <!-- Botão voltar -->
+    <div class="mt-5">
+        <a href="/" class="btn btn-secondary btn-lg">⬅️ Voltar ao Início</a>
+    </div>
+</div>
+
+<!-- Fundo -->
+<style>
+body {
+    background-image: url("{% static 'img/fundo.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+</style>
+
+{% endblock %}

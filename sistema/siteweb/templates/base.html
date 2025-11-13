@@ -13,53 +13,121 @@
 
     <style>
         /* Botões flutuantes */
-        .floating-btn {
+        .float-btn {
             position: fixed;
+            bottom: 20px;
             right: 20px;
-            border-radius: 50%;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .float-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .float-label {
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateX(10px);
+        }
+
+        .float-item:hover .float-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .float-btn a {
+            display: block;
+            text-align: center;
             width: 60px;
             height: 60px;
-            font-size: 24px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: white;
+            line-height: 60px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .float-whats { background-color: #25D366; }
+        .float-produtos { background-color: #300c6aff; }
+        .float-carrinho { background-color: #f99549ff; position: relative; }
+
+        .carrinho-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            z-index: 1000;
         }
-
-        .floating-whatsapp { bottom: 20px; background-color: #25D366; color: white; }
-        .floating-produtos { bottom: 100px; background-color: #027a30; color: white; }
-        .floating-carrinho { bottom: 180px; background-color: #FFC107; color: white; }
     </style>
 </head>
 <body class="bg-light">
 
-<!-- Navbar -->
+<!-- NAVBAR -->
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="/">Distribuidora ViraNight</a>
     </div>
 </nav>
 
-<!-- Conteúdo -->
+<!-- CONTEÚDO -->
 <div class="container mt-4">
     {% block content %}{% endblock %}
 </div>
 
-<!-- Botões flutuantes -->
-<a href="https://wa.me/5561995147316?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="floating-btn floating-whatsapp" title="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-</a>
+<!-- BOTÕES FLUTUANTES -->
+<div class="float-btn">
 
-<a href="/produtos/" class="floating-btn floating-produtos" title="Produtos">
-    <i class="fas fa-box-open"></i>
-</a>
+    <!-- Produtos -->
+    <div class="float-item">
+        <span class="float-label">Produtos</span>
+        <a href="{% url 'produtos' %}" class="float-produtos">
+            <i class="fas fa-box-open"></i>
+        </a>
+    </div>
 
-<a href="/carrinho/" class="floating-btn floating-carrinho" title="Carrinho">
-    <i class="fas fa-shopping-cart"></i>
-</a>
+    <!-- WhatsApp -->
+    <div class="float-item">
+        <span class="float-label">WhatsApp</span>
+        <a href="https://wa.me/5561995147316?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="float-whats">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
 
-<!-- Rodapé -->
+    <!-- Carrinho -->
+    <div class="float-item">
+        <span class="float-label">Carrinho</span>
+        <a href="{% url 'carrinho' %}" class="float-carrinho">
+            <i class="fas fa-shopping-cart"></i>
+            {% if carrinho_count %}
+            <span class="carrinho-badge">{{ carrinho_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+</div>
+
+<!-- RODAPÉ -->
 <footer class="bg-dark text-white mt-5 p-3">
     <div class="container text-center">
         <h6 class="mb-2">🏠 Endereço</h6>
