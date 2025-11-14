@@ -6,7 +6,7 @@ class Produto(models.Model):
     descricao = models.TextField(blank=True, null=True)
     preco = models.DecimalField(max_digits=10, decimal_places=2)
     imagem = models.ImageField(upload_to='produtos/')
-    promocao = models.BooleanField(default=False)  # ✅ Indica se o produto está em promoção
+    promocao = models.BooleanField(default=False)  # indica se está em promoção
 
     def __str__(self):
         return self.nome

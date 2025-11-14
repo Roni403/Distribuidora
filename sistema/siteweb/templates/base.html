@@ -12,8 +12,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
-        /* Botões flutuantes */
-        .float-btn {
+        /* Botões flutuantes - topo direito */
+        .float-btn-top {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* Botões flutuantes - inferior direito */
+        .float-btn-bottom {
             position: fixed;
             bottom: 20px;
             right: 20px;
@@ -49,7 +60,8 @@
             transform: translateX(0);
         }
 
-        .float-btn a {
+        .float-btn-top a,
+        .float-btn-bottom a {
             display: block;
             text-align: center;
             width: 60px;
@@ -79,6 +91,48 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* Card flutuante Promoções - esquerda, alinhado com Carrinho */
+        .float-promocoes-card {
+            position: fixed;
+            top: 90px; /* mesma altura do botão Carrinho */
+            left: 20px;
+            width: 280px;
+            z-index: 999;
+            background-color: #e44b18ff; /* laranja chamativo */
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            text-align: center;
+
+            /* Animação de pulse contínua */
+            animation: pulse 2s infinite;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 8px 20px rgba(250, 242, 242, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 25px rgba(240, 232, 232, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 8px 20px rgba(238, 229, 229, 0.5); }
+        }
+
+        .float-promocoes-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .float-promocoes-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .float-promocoes-card li {
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body class="bg-light">
@@ -95,22 +149,28 @@
     {% block content %}{% endblock %}
 </div>
 
+<!-- Card flutuante Promoções - topo esquerdo -->
+<div class="float-promocoes-card">
+    <h4>🔥 Promoções da Semana 🔥</h4>
+    <ul>
+        {% for promocao in promocoes %}
+        <li>{{ promocao.nome }} - R$ {{ promocao.preco }}</li>
+        {% empty %}
+        <li>Nenhuma promoção por enquanto</li>
+        {% endfor %}
+    </ul>
+</div>
+
 <!-- BOTÕES FLUTUANTES -->
-<div class="float-btn">
+
+<!-- Produtos e Carrinho - topo direito -->
+<div class="float-btn-top">
 
     <!-- Produtos -->
     <div class="float-item">
         <span class="float-label">Produtos</span>
         <a href="{% url 'produtos' %}" class="float-produtos">
             <i class="fas fa-box-open"></i>
-        </a>
-    </div>
-
-    <!-- WhatsApp -->
-    <div class="float-item">
-        <span class="float-label">WhatsApp</span>
-        <a href="https://wa.me/5561995147316?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="float-whats">
-            <i class="fab fa-whatsapp"></i>
         </a>
     </div>
 
@@ -125,6 +185,16 @@
         </a>
     </div>
 
+</div>
+
+<!-- WhatsApp - canto inferior direito -->
+<div class="float-btn-bottom">
+    <div class="float-item">
+        <span class="float-label">WhatsApp</span>
+        <a href="https://wa.me/5561995147316?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="float-whats">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
 </div>
 
 <!-- RODAPÉ -->
